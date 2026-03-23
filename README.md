@@ -1,19 +1,38 @@
 ## MisExtender
 
-MisExtender is a Deno companion process for Miscreated Lua mods using dual
-named pipes and NDJSON envelopes.
+MisExtender lets Miscreated server owners and modders extend what their server
+can do by running external command logic outside the game Lua runtime.
 
-Detailed usage docs:
+In practice, this means your mods can call into command implementations for
+features that are difficult or impossible to do safely in-game on their own,
+then receive results back in Lua.
 
-- Deno server/runtime: `docs/deno-server.md`
+### What It Enables
+
+- Integrate external services and APIs from your server mods
+- Add automation and helper workflows beyond base game scripting limits
+- Reuse shared command modules across multiple mods/servers
+- Keep mod-facing Lua usage simple while executing heavier logic externally
+
+### Command Runtime
+
+Commands run under **Deno**, so command authors can use:
+
+- Deno web imports
+- npm packages via Deno's npm support
+
+This makes it practical to build richer command implementations without
+rebuilding everything in Lua.
+
+### Where To Go Next
+
+- Server runtime and command hosting: `docs/deno-server.md`
 - Lua client usage (`_G.MisExtender`): `docs/lua-client.md`
 - Wire protocol reference: `docs/protocol.md`
-- Testing (unit + real Lua E2E): `docs/testing.md`
+- Testing (unit + Lua E2E): `docs/testing.md`
 
-Quick commands:
+### Common Tasks
 
-- Run server in dev: `deno task dev`
+- Run in dev: `deno task dev`
+- Build executable: `deno task build`
 - Run tests: `deno task test`
-
-When the server starts, it now prints startup/listening/connection/shutdown logs
-to make runtime state visible in the console window.
